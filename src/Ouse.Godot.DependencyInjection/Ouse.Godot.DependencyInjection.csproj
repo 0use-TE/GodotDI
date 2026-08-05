@@ -1,0 +1,41 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Ouse.Godot.DependencyInjection</RootNamespace>
+    <AssemblyName>Ouse.Godot.DependencyInjection</AssemblyName>
+    <Description>Scene-tree cascading DI for Godot (.NET) on Microsoft.Extensions.DependencyInjection.</Description>
+    <PackageId>Ouse.Godot.DependencyInjection</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Ouse</Authors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>true</IsPackable>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <PackageTags>godot;di;dependency-injection;ms.di</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="GodotSharp" VersionOverride="4.7.1" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Ouse.Godot.DependencyInjection.Generators\Ouse.Godot.DependencyInjection.Generators.csproj"
+                      OutputItemType="Analyzer"
+                      ReferenceOutputAssembly="false"
+                      PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" Condition="Exists('..\..\README.md')" />
+  </ItemGroup>
+  <PropertyGroup>
+    <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);_AddGeneratorToPackage</TargetsForTfmSpecificContentInPackage>
+  </PropertyGroup>
+  <Target Name="_AddGeneratorToPackage" DependsOnTargets="ResolveProjectReferences">
+    <ItemGroup>
+      <TfmSpecificPackageFile Include="..\Ouse.Godot.DependencyInjection.Generators\bin\$(Configuration)\netstandard2.0\Ouse.Godot.DependencyInjection.Generators.dll"
+                              Condition="Exists('..\Ouse.Godot.DependencyInjection.Generators\bin\$(Configuration)\netstandard2.0\Ouse.Godot.DependencyInjection.Generators.dll')"
+                              PackagePath="analyzers/dotnet/cs" />
+    </ItemGroup>
+  </Target>
+</Project>

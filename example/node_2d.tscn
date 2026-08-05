@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c40ck3eqkn3l5"]
+
+[ext_resource type="Script" uid="uid://dxknp10o1r41q" path="res://Scripts/LevelRoot.cs" id="1_level"]
+[ext_resource type="Script" uid="uid://cxg7ker0yrdtd" path="res://Scripts/Spawner.cs" id="2_spawner"]
+[ext_resource type="Script" uid="uid://bp8xido1fjqml" path="res://Scripts/Player.cs" id="3_player"]
+[ext_resource type="Script" uid="uid://dh832j4gq8ugq" path="res://Scripts/Weapon.cs" id="4_weapon"]
+
+[node name="LevelRoot" type="Node" unique_id=1827945692]
+script = ExtResource("1_level")
+
+[node name="Spawner" type="Node" parent="." unique_id=845985443]
+script = ExtResource("2_spawner")
+
+[node name="Player" type="Node" parent="." unique_id=1695951246]
+script = ExtResource("3_player")
+
+[node name="Weapon" type="Node" parent="Player" unique_id=610592338]
+script = ExtResource("4_weapon")
