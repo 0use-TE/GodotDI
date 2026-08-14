@@ -26,6 +26,9 @@ public static class DiNotificationExtensions
                 break;
 
             case (int)Node.NotificationReady:
+                // AutoNode first (scene refs), then [Inject] + OnInjected.
+                if (node is IDiAutoNode autoNode)
+                    autoNode.ConnectNodes();
                 if (node is IDiInjectable injectable)
                     injectable.OnReady();
                 break;
@@ -68,5 +71,43 @@ public static class ServiceHostRuntime
         public static readonly UnbuiltServiceProvider Instance = new();
 
         public object? GetService(Type serviceType) => null;
+    }
+}
+
+/// <summary>
+/// Resolves scene-tree children for <see cref="AutoNodeAttribute"/>.
+/// </summary>
+public static class AutoNodeRuntime
+{
+    /// <summary>
+    /// Gets a typed child/descendant by path, or by unique name <c>%name</c> when <paramref name="path"/> has no slash.
+    /// </summary>
+    public static T GetRequiredNode<T>(Node host, string path) where T : class
+    {
+        ArgumentNullException.ThrowIfNull(host);
+        ArgumentNullException.ThrowIfNull(path);
+
+        if (path.Length == 0)
+            throw new ArgumentException("Node path must not be empty.", nameof(path));
+
+        var found = host.GetNodeOrNull(path);
+        if (found is T typed)
+            return typed;
+
+        // Property-name style: also try unique node name.
+        if (!path.StartsWith('%') && path.IndexOf('/') < 0)
+        {
+            found = host.GetNodeOrNull("%" + path);
+            if (found is T uniqueTyped)
+                return uniqueTyped;
+        }
+
+        var actual = found is null
+            ? "missing"
+            : $"found {found.GetType().FullName} at '{found.GetPath()}'";
+
+        throw new InvalidOperationException(
+            $"AutoNode: could not bind {typeof(T).Name} on '{NodeServiceExtensions.DescribeNode(host)}' " +
+            $"via path '{path}' ({actual}).");
     }
 }

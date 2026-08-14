@@ -1,0 +1,9 @@
+- name: Home
+  href: index.md
+- name: Documentation
+  dropdown: true
+  items:
+    - name: v1.0 (Current)
+      href: docs/v1.0/
+- name: API Reference
+  href: api/

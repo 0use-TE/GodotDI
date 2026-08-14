@@ -4,3 +4,8 @@ obj/
 *.user
 *.suo
 *.DotSettings.user
+_site/
+api/
+artifacts/
+*.nupkg
+*.snupkg

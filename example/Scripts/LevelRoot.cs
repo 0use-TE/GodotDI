@@ -10,6 +10,14 @@ public partial class LevelRoot : Node
 {
     public override void _Notification(int what) => this.NotifyDi(what);
 
+    /// <summary>Binds child named "Spawner" (property name).</summary>
+    [AutoNode]
+    public Spawner Spawner { get; private set; } = null!;
+
+    /// <summary>Binds child named "Player" (explicit path).</summary>
+    [AutoNode("Player")]
+    public Player Player { get; private set; } = null!;
+
     private void ConfigureServices(IServiceCollection services)
     {
         services.AddSingleton<ILevelConfig>(new LevelConfig
@@ -18,5 +26,10 @@ public partial class LevelRoot : Node
             LevelName = "Demo Level",
         });
     }
-    
+
+    public override void _Ready()
+    {
+        // NotifyDi already ran AutoNode on NotificationReady before this.
+        GD.Print($"[LevelRoot] AutoNode Spawner='{Spawner.Name}', Player='{Player.Name}'");
+    }
 }

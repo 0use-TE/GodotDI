@@ -12,6 +12,15 @@ public interface IDiHost
 }
 
 /// <summary>
+/// Source-generated child-node binding for <see cref="AutoNodeAttribute"/> properties.
+/// Runs on Ready before <see cref="IDiInjectable"/>.
+/// </summary>
+public interface IDiAutoNode
+{
+    void ConnectNodes();
+}
+
+/// <summary>
 /// Source-generated lifecycle hooks for nodes with <see cref="InjectAttribute"/> properties.
 /// Dispatched by <see cref="DiNotificationExtensions.NotifyDi"/> on Ready.
 /// </summary>

@@ -12,5 +12,8 @@
     <ProjectReference Include="..\src\Ouse.Godot.DependencyInjection.Generators\Ouse.Godot.DependencyInjection.Generators.csproj"
                       OutputItemType="Analyzer"
                       ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\src\Ouse.Godot.DependencyInjection.Analyzers\Ouse.Godot.DependencyInjection.Analyzers.csproj"
+                      OutputItemType="Analyzer"
+                      ReferenceOutputAssembly="false" />
   </ItemGroup>
 </Project>

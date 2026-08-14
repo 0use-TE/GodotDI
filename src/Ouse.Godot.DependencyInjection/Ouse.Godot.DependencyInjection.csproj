@@ -1,12 +1,17 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>Ouse.Godot.DependencyInjection</RootNamespace>
     <AssemblyName>Ouse.Godot.DependencyInjection</AssemblyName>
     <Description>Scene-tree cascading DI for Godot (.NET) on Microsoft.Extensions.DependencyInjection.</Description>
     <PackageId>Ouse.Godot.DependencyInjection</PackageId>
-    <Version>0.1.0</Version>
+    <Version>1.0.0</Version>
     <Authors>Ouse</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/0use-TE/GodotDI</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/0use-TE/GodotDI</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReleaseNotes>Initial 1.0.0 release: [ServiceHost], [Inject], [AutoNode], NotifyDi, cascading MSDI scopes, OGD020 analyzer + code fix.</PackageReleaseNotes>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
     <IsPackable>true</IsPackable>
@@ -24,6 +29,10 @@
                       OutputItemType="Analyzer"
                       ReferenceOutputAssembly="false"
                       PrivateAssets="all" />
+    <ProjectReference Include="..\Ouse.Godot.DependencyInjection.Analyzers\Ouse.Godot.DependencyInjection.Analyzers.csproj"
+                      OutputItemType="Analyzer"
+                      ReferenceOutputAssembly="false"
+                      PrivateAssets="all" />
   </ItemGroup>
   <ItemGroup>
     <None Include="..\..\README.md" Pack="true" PackagePath="\" Condition="Exists('..\..\README.md')" />
@@ -35,6 +44,9 @@
     <ItemGroup>
       <TfmSpecificPackageFile Include="..\Ouse.Godot.DependencyInjection.Generators\bin\$(Configuration)\netstandard2.0\Ouse.Godot.DependencyInjection.Generators.dll"
                               Condition="Exists('..\Ouse.Godot.DependencyInjection.Generators\bin\$(Configuration)\netstandard2.0\Ouse.Godot.DependencyInjection.Generators.dll')"
+                              PackagePath="analyzers/dotnet/cs" />
+      <TfmSpecificPackageFile Include="..\Ouse.Godot.DependencyInjection.Analyzers\bin\$(Configuration)\netstandard2.0\Ouse.Godot.DependencyInjection.Analyzers.dll"
+                              Condition="Exists('..\Ouse.Godot.DependencyInjection.Analyzers\bin\$(Configuration)\netstandard2.0\Ouse.Godot.DependencyInjection.Analyzers.dll')"
                               PackagePath="analyzers/dotnet/cs" />
     </ItemGroup>
   </Target>
